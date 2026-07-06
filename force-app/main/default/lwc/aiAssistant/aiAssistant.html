@@ -1,0 +1,32 @@
+<template>
+  <lightning-card title="AI Assistant" icon-name="utility:einstein">
+    <div class="slds-p-around_medium">
+      <lightning-textarea
+        label="Ask about this lead"
+        value={prompt}
+        onchange={handleInput}
+        placeholder="e.g. Suggest the best way to follow up with this lead">
+      </lightning-textarea>
+
+      <lightning-button
+        label="Ask AI"
+        variant="brand"
+        class="slds-m-top_small"
+        onclick={handleAsk}
+        disabled={loading}>
+      </lightning-button>
+
+      <template lwc:if={loading}>
+        <div class="slds-m-top_medium">
+          <lightning-spinner alternative-text="Thinking..." size="small"></lightning-spinner>
+        </div>
+      </template>
+
+      <template lwc:if={response}>
+        <div class="slds-box slds-m-top_medium slds-text-body_regular">
+          {response}
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

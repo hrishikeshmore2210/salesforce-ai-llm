@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+api/venv/
+*.egg-info/
+
+# Environment variables — CRITICAL: never commit .env
+.env
+*.env
+!.env.example
+
+# Salesforce
+.sfdx/
+.sf/
+*.dup
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ML data & models (too large for Git, easily regenerated)
+ml/data/
+ml/models/*.pkl
+!ml/models/*_metadata.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
